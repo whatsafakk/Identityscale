@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mode · Identität · Kommunikation · V16</title>
+  <meta name="description" content="Analyse-Tool für Silhouette, Form, Farbe, Material und Details." />
+  <meta name="theme-color" content="#171513" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MIK Analyse V5" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Mode · Identität · Kommunikation</h1>
+        <p>quellengewichtete Analyse nach Silhouette, Linie/Form, Farbe, Material, Detail und Kontext</p>
+      </div>
+      <div class="top-actions" aria-label="Werkzeuge">
+        <label class="upload-button primary" for="imageUpload">Bild hinzufügen</label>
+        <input id="imageUpload" type="file" accept="image/*" hidden>
+        <button id="clearImage" type="button" class="utility">Bild entfernen</button>
+        <button id="exportData" type="button" class="utility">Export</button>
+        <button id="importTrigger" type="button" class="utility">Import</button>
+        <input id="importFile" type="file" accept=".json" hidden>
+        <button id="undoBtn" type="button" class="utility" disabled title="Undo (Ctrl/Cmd+Z)">↩</button>
+        <button id="redoBtn" type="button" class="utility" disabled title="Redo (Ctrl/Cmd+Y)">↪</button>
+        <button id="mergeStarter" type="button" class="utility">Basisdaten ergänzen</button>
+        <button id="applyGroups" type="button" class="utility">Gruppen prüfen</button>
+        <button id="methodologyOpen" type="button" class="utility">Methodik</button>
+        <button id="adminOpen" type="button">Daten bearbeiten</button>
+      </div>
+    </header>
+
+    <nav class="stepper" id="stepper" aria-label="Mobile Schritte">
+      <button class="step-btn is-active" data-step="0">1 · Beobachten</button>
+      <button class="step-btn" data-step="1">2 · Auswahl</button>
+      <button class="step-btn" data-step="2">3 · Analyse</button>
+    </nav>
+
+    <main class="layout" id="mainLayout">
+      <section class="panel" data-panel="0">
+        <div class="panel-head"><h2>1. Beobachtbare Merkmale</h2></div>
+        <div class="panel-body">
+          <div class="selection-actions">
+            <button type="button" id="clearSelection" class="danger-soft">Auswahl leeren</button>
+            <button type="button" id="randomAll">Zufällige Auswahl</button>
+            <button type="button" id="randomByCategory">Zufall pro Kategorie</button>
+          </div>
+          <div id="categoryList" class="category-list"></div>
+        </div>
+      </section>
+
+      <section class="panel" data-panel="1">
+        <div class="panel-head"><h2>2. Aktuelle Outfit-Beobachtung</h2></div>
+        <div class="panel-body"><div id="selectionView"></div></div>
+      </section>
+
+      <section class="panel" data-panel="2">
+        <div class="panel-head"><h2>3. Gestaltungswirkung und Kontextlesart</h2></div>
+        <div class="panel-body analysis-body" id="analysisView"></div>
+      </section>
+    </main>
+
+
+
+    <div class="modal" id="methodologyModal" role="dialog" aria-modal="true" aria-labelledby="methodologyTitle">
+      <div class="admin-shell methodology-shell">
+        <div class="admin-head">
+          <div>
+            <h2 id="methodologyTitle">Quellen- und Methodikansicht</h2>
+            <div class="small-note">Warum die Analysefelder und Begriffe so verwendet werden.</div>
+          </div>
+          <button type="button" id="methodologyClose">Schließen</button>
+        </div>
+        <div class="methodology-content" id="methodologyContent"></div>
+      </div>
+    </div>
+
+    <div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <div class="admin-shell">
+        <div class="admin-head">
+          <div>
+            <h2 id="adminTitle">Daten bearbeiten</h2>
+            <div class="small-note">Merkmale, Wirkungen und Kategorien lokal bearbeiten. Export sichert deine Daten als JSON.</div>
+          </div>
+          <button type="button" id="adminClose">Schließen</button>
+        </div>
+        <div class="tabs" id="adminTabs">
+          <button type="button" class="tab" data-tab="elements">Merkmale</button>
+          <button type="button" class="tab" data-tab="effects">Wirkungen</button>
+          <button type="button" class="tab" data-tab="categories">Kategorien</button>
+        </div>
+        <div class="admin-content">
+          <div class="form-side" id="adminForm"></div>
+          <div class="list-side" id="adminList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
